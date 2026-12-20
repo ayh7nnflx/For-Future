@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Günlük Rutin</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--surface:#121a2d;--surface2:#19243b;--text:#f4f7ff;--muted:#9ba9c4;--line:#293754;--accent:#9b8cff;--teal:#71d8c2;--danger:#ff8797}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#7467dc2e,transparent 34%),radial-gradient(ellipse at 100% 18%,#3cb9a91c,transparent 30%),var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{max-width:1100px;margin:auto;padding:30px 18px 18px}.brand{display:flex;align-items:center;gap:13px}.logo{width:47px;height:47px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#aa9cff,#6ed8c2);color:#10162a;font-size:23px;font-weight:900}h1{font-size:clamp(26px,5vw,34px);letter-spacing:-.8px;margin:0}.subtitle{color:var(--muted);margin:4px 0 0}
+main{max-width:1100px;margin:auto;padding:0 14px 48px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 16px;position:sticky;top:0;background:linear-gradient(var(--bg) 82%,transparent);z-index:4;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{border:1px solid var(--line);background:#121a2dee;color:var(--muted);border-radius:13px;padding:10px 14px;white-space:nowrap;font-weight:650;min-height:46px;cursor:pointer}.tab.active{background:linear-gradient(135deg,#aa9cff,#7f9cff);color:#10162a;border-color:transparent}
+.panel{display:none;background:linear-gradient(145deg,#141d31fa,#10182afa);border:1px solid var(--line);border-radius:22px;padding:clamp(17px,3vw,26px);margin:2px 0 17px;box-shadow:0 18px 50px #0003}.panel.active{display:block}h2{font-size:21px;letter-spacing:-.4px;margin:0 0 16px}h3{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.stat,.card{background:linear-gradient(145deg,#1c2943,#172239);border:1px solid #2b3a59;padding:15px;border-radius:17px}.stat span{color:var(--muted);font-size:13px;font-weight:600}.stat strong{display:block;font-size:29px;letter-spacing:-1px;margin-top:4px}.dashboard-grid{display:grid;grid-template-columns:1fr;gap:12px}.progress-wrap{display:flex;align-items:center;gap:16px}.ring{width:92px;height:92px;flex:0 0 92px}.ring text{font-size:18px;fill:var(--text);font-weight:700}.bar{height:9px;background:#0d1527;border-radius:20px;overflow:hidden;margin-top:10px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a99aff,#6ed8c2);border-radius:20px;transition:width .25s}
+form{display:flex;gap:8px;margin:10px 0 17px;flex-wrap:wrap}input,textarea,select{background:#0d1527;border:1px solid #30405f;color:var(--text);border-radius:12px;padding:12px 13px;font:inherit;min-width:0;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9b8cff24}input{flex:1}.add{background:linear-gradient(135deg,#b0a3ff,#829dff);color:#10162a;border:0;border-radius:12px;padding:11px 17px;font-weight:750;min-height:46px;cursor:pointer}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:115px}label{font-size:13px;color:var(--muted);font-weight:650}
+.item{display:flex;align-items:center;gap:10px;background:#19243a;border:1px solid #2b3a57;padding:11px 12px;border-radius:14px;margin:8px 0;min-height:55px}.item .content{flex:1;min-width:0;overflow-wrap:anywhere}.item.done .content{text-decoration:line-through;color:var(--muted)}.small{border:1px solid #394967;background:#202d46;color:#c0cbe0;border-radius:9px;padding:7px 11px;min-height:39px;cursor:pointer}.small:hover{border-color:var(--danger);color:var(--danger)}.check{width:21px;height:21px;accent-color:var(--teal);flex:0 0 auto}.empty{color:var(--muted);padding:15px;text-align:center;background:#111a2d;border:1px dashed #344360;border-radius:13px}.two-col{display:grid;grid-template-columns:1fr;gap:14px}textarea{width:100%;min-height:190px;line-height:1.6;resize:vertical}.hint{font-size:13px;color:var(--muted)}.day-row{display:grid;grid-template-columns:74px 1fr;gap:9px;align-items:center;margin:8px 0}.day-row b{color:#cbd4e8;font-size:13px}
+@media(min-width:680px){header{padding-top:40px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1.1fr .9fr}.two-col{grid-template-columns:1fr 1fr}.panel{min-height:190px}}
+@media(max-width:430px){.tab{font-size:13px;padding:10px 12px}.grid{gap:8px}.stat{padding:12px}.stat strong{font-size:25px}.progress-wrap{gap:11px}.ring{width:78px;height:78px;flex-basis:78px}}
+
+.login-screen{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 20% 10%,#7467dc44,transparent 40%),var(--bg)}
+.login-screen.show{display:flex}.login-card{width:min(100%,430px);padding:28px;border-radius:25px;background:linear-gradient(145deg,#19243b,#111a2d);border:1px solid var(--line);box-shadow:0 25px 80px #0008}
+.login-card .logo{margin-bottom:18px}.login-card h2{font-size:27px;margin-bottom:6px}.login-card p{color:var(--muted);margin:0 0 20px}.login-card input{width:100%;margin-bottom:12px;min-height:49px}.login-card button{width:100%}
+.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}.avatar{width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,#aa9cff,#71d8c2);display:grid;place-items:center;color:#10162a;font-size:25px;font-weight:800;flex:0 0 auto}
+.theme-options{display:flex;gap:10px;flex-wrap:wrap}.theme-choice{border:2px solid var(--line);border-radius:13px;padding:10px 13px;background:var(--surface2);color:var(--text);min-height:44px}.theme-choice[aria-pressed=true]{border-color:var(--accent)}
+.profile-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.profile-stat{padding:13px;background:var(--surface2);border:1px solid var(--line);border-radius:13px}.profile-stat strong{display:block;font-size:23px}
+body.theme-blue{--bg:#091827;--surface:#10243a;--surface2:#18324b;--accent:#65b8ff;--line:#294965}
+body.theme-green{--bg:#0b1a18;--surface:#122824;--surface2:#1b3831;--accent:#75d6a6;--line:#2b5146}
+body.theme-purple{--bg:#130e20;--surface:#211833;--surface2:#2b2042;--accent:#c09aff;--line:#45345f}
+@media(min-width:680px){.profile-stats{grid-template-columns:repeat(4,1fr)}}
+
+
+.chart-row{display:grid;grid-template-columns:92px 1fr 42px;gap:9px;align-items:center;margin:12px 0;font-size:13px}.chart-track{height:12px;background:#0d1527;border-radius:20px;overflow:hidden}.chart-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#aa9cff,#71d8c2)}.settings-actions{display:flex;gap:9px;flex-wrap:wrap}.file-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid #394967;background:#202d46;color:#dce5f7;border-radius:11px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:650}.notice{padding:12px 14px;border:1px solid #344360;background:#111a2d;border-radius:13px;color:var(--muted);font-size:13px;margin:10px 0}.reminder-time{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="logo">✓</div>
+    <h2>Günlük Rutin'e hoş geldin</h2>
+    <p>Kişisel çalışma alanını oluşturalım. Görünen adını yazman yeterli.</p>
+    <form id="welcomeForm" style="display:block;margin:0">
+      <input id="welcomeName" maxlength="40" placeholder="Adın veya takma adın" autocomplete="nickname" required>
+      <button class="add" type="submit">Başla</button>
+    </form>
+    <div class="hint" style="margin-top:13px">Bu bir cihaz içi profil ekranıdır; parola veya gerçek çevrimiçi hesap oluşturmaz.</div>
+  </div>
+</div>
+
+<header><div class="brand"><div class="logo">✓</div><div><h1>Günlük Rutin</h1><p class="subtitle">Planla · Takip et · Geliş</p></div></div></header>
+<main>
+<nav class="tabs" aria-label="Bölümler">
+<button class="tab active" data-tab="home">⌂ Ana Sayfa</button>
+<button class="tab" data-tab="tasks">☑ Görevler</button>
+<button class="tab" data-tab="lessons">▤ Dersler</button>
+<button class="tab" data-tab="exams">✎ Sınavlar</button>
+<button class="tab" data-tab="habits">↗ Alışkanlıklar</button>
+<button class="tab" data-tab="goals">⚑ Hedefler</button>
+<button class="tab" data-tab="calendar">▦ Takvim</button>
+<button class="tab" data-tab="schedule">◷ Haftalık Program</button>
+<button class="tab" data-tab="notes">▧ Notlar</button>
+<button class="tab" data-tab="profile">◎ Profil</button>
+<button class="tab" data-tab="stats">▥ İstatistikler</button>
+<button class="tab" data-tab="reminders">♧ Hatırlatmalar</button>
+</nav>
+
+<section class="panel active" id="home">
+<h2>Genel Bakış</h2>
+<div class="grid">
+<div class="stat"><span>Toplam görev</span><strong id="taskStat">0</strong></div>
+<div class="stat"><span>Tamamlanan</span><strong id="doneStat">0</strong></div>
+<div class="stat"><span>Ders sayısı</span><strong id="lessonStat">0</strong></div>
+<div class="stat"><span>Aktif hedef</span><strong id="goalStat">0</strong></div>
+</div>
+<div class="dashboard-grid" style="margin-top:13px">
+<div class="card"><h3>Günlük ilerleme</h3><div class="progress-wrap">
+<svg class="ring" viewBox="0 0 100 100" aria-label="Görev tamamlama yüzdesi"><circle cx="50" cy="50" r="42" fill="none" stroke="#2b3854" stroke-width="9"/><circle id="progressCircle" cx="50" cy="50" r="42" fill="none" stroke="url(#grad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" transform="rotate(-90 50 50)"/><defs><linearGradient id="grad"><stop stop-color="#aa9cff"/><stop offset="1" stop-color="#71d8c2"/></linearGradient></defs><text id="progressText" x="50" y="56" text-anchor="middle">0%</text></svg>
+<div><strong id="progressLabel">Hadi başlayalım!</strong><p class="hint">Görevlerini tamamladıkça ilerlemen burada görünecek.</p></div></div><div class="bar"><span id="progressBar"></span></div></div>
+<div class="card"><h3>Bugünün tarihi</h3><strong id="todayDate" style="font-size:20px"></strong><p class="hint">Küçük adımlar, büyük ilerlemeler.</p><p class="hint" id="habitSummary">Alışkanlıklarını takip etmeyi unutma.</p></div>
+</div>
+</section>
+
+<section class="panel" id="tasks"><h2>Görevlerim</h2><form id="taskForm"><input id="taskInput" placeholder="Bugün ne yapman gerekiyor?" maxlength="140" required><button class="add">+ Görev ekle</button></form><div id="taskList"></div></section>
+
+<section class="panel" id="lessons"><h2>Ders Takibi</h2><form id="lessonForm">
+<div class="field"><label>Ders adı</label><input id="lessonName" placeholder="Matematik" maxlength="60" required></div>
+<div class="field"><label>Hedef not</label><input id="lessonGoal" type="number" min="0" max="100" placeholder="90"></div>
+<div class="field"><label>Mevcut not</label><input id="lessonScore" type="number" min="0" max="100" placeholder="75"></div><button class="add">Ders ekle</button></form><div id="lessonList"></div></section>
+
+<section class="panel" id="exams"><h2>Sınav Takvimi</h2><form id="examForm">
+<div class="field"><label>Ders</label><input id="examName" placeholder="Fen Bilimleri" required></div>
+<div class="field"><label>Sınav tarihi</label><input id="examDate" type="date" required></div>
+<button class="add">Sınav ekle</button></form><div id="examList"></div></section>
+
+<section class="panel" id="habits"><h2>Alışkanlık Takibi</h2><p class="hint">Her gün yaptığın alışkanlıkları işaretle.</p><form id="habitForm"><input id="habitInput" placeholder="Örn. 20 dakika kitap oku" maxlength="100" required><button class="add">+ Alışkanlık ekle</button></form><div id="habitList"></div></section>
+
+<section class="panel" id="goals"><h2>Hedeflerim</h2><form id="goalForm"><input id="goalInput" placeholder="Ulaşmak istediğin hedef..." maxlength="140" required><button class="add">+ Hedef ekle</button></form><div id="goalList"></div></section>
+
+<section class="panel" id="calendar"><h2>Takvim</h2><p class="hint">Eklediğin sınav tarihleri burada listelenir.</p><div id="calendarList"></div></section>
+
+<section class="panel" id="schedule"><h2>Haftalık Program</h2><p class="hint">Derslerini, etkinliklerini veya çalışma saatlerini planla.</p><form id="scheduleForm">
+<div class="field"><label>Gün</label><select id="scheduleDay"><option>Pazartesi</option><option>Salı</option><option>Çarşamba</option><option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option></select></div>
+<div class="field"><label>Saat</label><input id="scheduleTime" type="time" required></div>
+<div class="field"><label>Etkinlik</label><input id="scheduleText" placeholder="Matematik çalışma" required></div><button class="add">Programa ekle</button></form><div id="scheduleList"></div></section>
+
+<section class="panel" id="notes"><h2>Not Defterim</h2><textarea id="notesInput" placeholder="Fikirlerini, hatırlatmalarını ve önemli notlarını buraya yaz..."></textarea><p class="hint" id="saveStatus">Yazdıkların otomatik kaydedilir.</p></section>
+
+<section class="panel" id="profile">
+<h2>Profilim ve Ayarlarım</h2>
+<div class="card">
+  <div class="profile-head"><div class="avatar" id="profileAvatar">?</div><div><strong id="profileDisplayName">Merhaba!</strong><div class="hint">Kişisel çalışma alanın</div></div></div>
+  <form id="profileForm"><div class="field"><label for="profileName">Görünen adın</label><input id="profileName" maxlength="40" placeholder="Adını yaz"></div><button class="add">Profili kaydet</button></form>
+</div>
+<div class="card" style="margin-top:13px"><h3>Gelişim istatistiklerim</h3><div class="profile-stats">
+  <div class="profile-stat"><span class="hint">Görevler</span><strong id="profileTasks">0</strong></div>
+  <div class="profile-stat"><span class="hint">Tamamlanan</span><strong id="profileDone">0</strong></div>
+  <div class="profile-stat"><span class="hint">Dersler</span><strong id="profileLessons">0</strong></div>
+  <div class="profile-stat"><span class="hint">Alışkanlıklar</span><strong id="profileHabits">0</strong></div>
+</div></div>
+<div class="card" style="margin-top:13px"><h3>Görünüm rengi</h3><p class="hint">Uygulamanın renk temasını seç.</p>
+<div class="theme-options">
+<button type="button" class="theme-choice" data-theme="default">Gece moru</button>
+<button type="button" class="theme-choice" data-theme="blue">Okyanus</button>
+<button type="button" class="theme-choice" data-theme="green">Orman</button>
+<button type="button" class="theme-choice" data-theme="purple">Lavanta</button>
+</div></div>
+<div class="card" style="margin-top:13px"><h3>Verilerin ve gizlilik</h3><p class="hint">Bu sürümde profil ve uygulama verileri yalnızca bu cihazdaki tarayıcıda saklanır. Gerçek hesap girişi ve cihazlar arası eşitleme henüz etkin değildir.</p><button type="button" class="small" id="resetProfile">Bu cihazdaki profil adını değiştir</button>
+<div style="height:12px"></div>
+<h3>Yedekleme ve geri yükleme</h3>
+<p class="hint">Verilerini JSON dosyası olarak indir veya daha önce aldığın yedeği geri yükle.</p>
+<div class="settings-actions">
+<button type="button" class="add" id="exportData">Yedeği indir</button>
+<label class="file-label" for="importData">Yedek dosyasını seç</label>
+<input id="importData" type="file" accept="application/json,.json" hidden>
+</div>
+<div class="hint" id="backupStatus" style="margin-top:8px"></div></div>
+</section>
+
+
+<section class="panel" id="stats">
+<h2>Gelişmiş İstatistikler</h2>
+<div class="two-col">
+ <div class="card"><h3>Görev tamamlama</h3><div id="taskChart"></div><p class="hint" id="taskChartSummary"></p></div>
+ <div class="card"><h3>Ders notların</h3><div id="gradeChart"></div><p class="hint">Girilen mevcut notlara göre gösterilir (0–100).</p></div>
+</div>
+</section>
+<section class="panel" id="reminders">
+<h2>Hatırlatmalar</h2>
+<p class="hint">Bir tarih ve saat seçerek hatırlatma oluştur. Bildirim izni verirsen zamanı geldiğinde bildirim gösterilir.</p>
+<form id="reminderForm">
+ <div class="field"><label for="reminderText">Hatırlatma</label><input id="reminderText" maxlength="100" placeholder="Örn. Matematik tekrarını yap" required></div>
+ <div class="field"><label for="reminderDate">Tarih ve saat</label><input id="reminderDate" type="datetime-local" required></div>
+ <button class="add">Hatırlatma ekle</button>
+</form>
+<div class="settings-actions"><button type="button" class="small" id="enableNotifications">Bildirim iznini aç</button></div>
+<div class="notice" id="notificationStatus">Bildirim durumu kontrol ediliyor.</div>
+<div id="reminderList"></div>
+</section>
+
+<p class="hint" style="text-align:center;padding:5px">Günlük Rutin · Verilerin bu cihazdaki tarayıcıda saklanır.</p>
+</main>
+<script>
+(()=> {
+const KEY="gunlukRutinV2";
+const blank={tasks:[],lessons:[],exams:[],habits:[],goals:[],schedule:[],reminders:[],notes:"",profileName:"",theme:"default"};
+let data;try{data={...blank,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){data=blank}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate=s=>{if(!s)return "";const d=new Date(s+"T12:00:00");return d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}render()}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")}));
+function addForm(id,fn){$(id).addEventListener("submit",e=>{e.preventDefault();fn();persist()})}
+addForm("taskForm",()=>{data.tasks.push({id:Date.now(),text:$("taskInput").value.trim(),done:false});$("taskInput").value=""});
+addForm("lessonForm",()=>{data.lessons.push({id:Date.now(),name:$("lessonName").value.trim(),goal:$("lessonGoal").value,score:$("lessonScore").value});["lessonName","lessonGoal","lessonScore"].forEach(x=>$(x).value="")});
+addForm("examForm",()=>{data.exams.push({id:Date.now(),name:$("examName").value.trim(),date:$("examDate").value});["examName","examDate"].forEach(x=>$(x).value="")});
+addForm("habitForm",()=>{data.habits.push({id:Date.now(),text:$("habitInput").value.trim(),done:false});$("habitInput").value=""});
+addForm("goalForm",()=>{data.goals.push({id:Date.now(),text:$("goalInput").value.trim(),done:false});$("goalInput").value=""});
+addForm("scheduleForm",()=>{data.schedule.push({id:Date.now(),day:$("scheduleDay").value,time:$("scheduleTime").value,text:$("scheduleText").value.trim()});$("scheduleTime").value=$("scheduleText").value=""});
+
+$("notesInput").value=data.notes;
+function applyProfile(){
+  const name=data.profileName||"";
+  $("profileDisplayName").textContent=name?`Merhaba, ${name}!`:"Merhaba!";
+  $("profileAvatar").textContent=name?name.trim().charAt(0).toLocaleUpperCase("tr-TR"):"?";
+  $("profileName").value=name;
+  document.body.classList.remove("theme-blue","theme-green","theme-purple");
+  if(data.theme&&data.theme!=="default")document.body.classList.add("theme-"+data.theme);
+  document.querySelectorAll("[data-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===data.theme)));
+  $("loginScreen").classList.toggle("show",!name);
+}
+$("welcomeForm").addEventListener("submit",e=>{e.preventDefault();const n=$("welcomeName").value.trim();if(!n)return;data.profileName=n;persist();applyProfile()});
+$("profileForm").addEventListener("submit",e=>{e.preventDefault();const n=$("profileName").value.trim();if(!n)return;data.profileName=n;persist();applyProfile()});
+document.querySelectorAll("[data-theme]").forEach(b=>b.addEventListener("click",()=>{data.theme=b.dataset.theme;persist();applyProfile()}));
+$("resetProfile").addEventListener("click",()=>{data.profileName="";persist();
+// Hatırlatmalar: bildirimler yalnızca tarayıcı açıkken zamanında çalışabilir.
+const reminderTimers=new Map();
+function notificationStatus(){
+ const el=$("notificationStatus");
+ if(!("Notification" in window)){el.textContent="Bu tarayıcı bildirim API'sini desteklemiyor. Hatırlatmalar uygulama içinde listelenir.";return}
+ el.textContent=Notification.permission==="granted"?"Bildirim izni açık. Hatırlatma zamanı geldiğinde bu sayfa açıkken bildirim gösterilebilir.":Notification.permission==="denied"?"Bildirim izni tarayıcı ayarlarından kapalı.":"Bildirim izni henüz verilmedi.";
+}
+$("enableNotifications").addEventListener("click",async()=>{
+ if(!("Notification" in window)){notificationStatus();return}
+ try{await Notification.requestPermission()}catch(e){}
+ notificationStatus();
+});
+function armReminder(r){
+ if(reminderTimers.has(r.id))clearTimeout(reminderTimers.get(r.id));
+ const delay=new Date(r.when).getTime()-Date.now();
+ if(delay<=0||delay>2147480000)return;
+ const timer=setTimeout(()=>{
+   if("Notification" in window && Notification.permission==="granted"){
+     try{new Notification("Günlük Rutin",{body:r.text,tag:"routine-"+r.id})}catch(e){}
+   }
+   r.sent=true;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+   reminderTimers.delete(r.id);render();
+ },delay);
+ reminderTimers.set(r.id,timer);
+}
+addForm("reminderForm",()=>{
+ const text=$("reminderText").value.trim(),when=$("reminderDate").value;
+ if(!text||!when)return;
+ const timestamp=new Date(when).getTime();
+ if(!Number.isFinite(timestamp)||timestamp<=Date.now()){alert("Lütfen gelecekte bir tarih ve saat seç.");throw new Error("Geçersiz hatırlatma zamanı")}
+ const r={id:Date.now(),text,when,sent:false};data.reminders.push(r);$("reminderText").value="";$("reminderDate").value="";armReminder(r);
+});
+data.reminders.forEach(r=>{if(!r.sent)armReminder(r)});
+notificationStatus();
+
+$("exportData").addEventListener("click",()=>{
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="gunluk-rutin-yedek-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ $("backupStatus").textContent="Yedek dosyan indirilmeye hazır.";
+});
+$("importData").addEventListener("change",async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text());
+  const allowed=["tasks","lessons","exams","habits","goals","schedule","reminders"];
+  if(!parsed||typeof parsed!=="object"||!allowed.every(k=>Array.isArray(parsed[k]||[]))||typeof (parsed.notes||"")!=="string")throw new Error("invalid");
+  if(!confirm("Bu yedek mevcut uygulama verilerinin yerine yüklensin mi?")){e.target.value="";return}
+  reminderTimers.forEach(t=>clearTimeout(t));reminderTimers.clear();
+  data={...blank,...parsed};persist();applyProfile();data.reminders.filter(r=>!r.sent).forEach(armReminder);
+  $("notesInput").value=data.notes;$("backupStatus").textContent="Yedek başarıyla geri yüklendi.";
+ }catch(err){$("backupStatus").textContent="Dosya okunamadı. Geçerli bir Günlük Rutin yedeği seç."}
+ e.target.value="";
+});
+applyProfile();$("welcomeName").value=""});
+applyProfile();
+
+$("notesInput").addEventListener("input",e=>{data.notes=e.target.value;try{localStorage.setItem(KEY,JSON.stringify(data));$("saveStatus").textContent="Kaydedildi ✓"}catch(err){$("saveStatus").textContent="Kaydedilemedi."}});
+function renderList(id,arr,type,formatter){const el=$(id);if(!arr.length){el.innerHTML='<div class="empty">Henüz kayıt eklenmedi.</div>';return}
+el.innerHTML=arr.map(x=>`<div class="item ${x.done?"done":""}">${(type==="tasks"||type==="habits"||type==="goals")?`<input class="check" type="checkbox" data-check="${type}" data-id="${x.id}" ${x.done?"checked":""} aria-label="Tamamlandı">`:""}<span class="content">${formatter(x)}</span><button class="small" data-delete="${type}" data-id="${x.id}">Sil</button></div>`).join("")}
+function render(){
+renderList("taskList",data.tasks,"tasks",x=>esc(x.text));
+renderList("lessonList",data.lessons,"lessons",x=>`<strong>${esc(x.name)}</strong><div class="hint">Hedef: ${esc(x.goal||"—")} · Mevcut: ${esc(x.score||"—")}</div>`);
+const sortedExams=[...data.exams].sort((a,b)=>a.date.localeCompare(b.date));
+renderList("examList",sortedExams,"exams",x=>`<strong>${esc(x.name)}</strong><div class="hint">${fmtDate(x.date)}</div>`);
+renderList("habitList",data.habits,"habits",x=>esc(x.text));
+renderList("goalList",data.goals,"goals",x=>esc(x.text));
+renderList("calendarList",sortedExams,"exams",x=>`<strong>${esc(x.name)}</strong> · ${fmtDate(x.date)}`);
+const days=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+const sorted=[...data.schedule].sort((a,b)=>days.indexOf(a.day)-days.indexOf(b.day)||a.time.localeCompare(b.time));
+const sl=$("scheduleList");sl.innerHTML=sorted.length?days.filter(d=>sorted.some(x=>x.day===d)).map(d=>`<div class="day-row"><b>${d}</b><div>${sorted.filter(x=>x.day===d).map(x=>`<div class="item"><span class="content"><strong>${esc(x.time)}</strong> · ${esc(x.text)}</span><button class="small" data-delete="schedule" data-id="${x.id}">Sil</button></div>`).join("")}</div></div>`).join(""):'<div class="empty">Henüz haftalık program yok.</div>';
+const total=data.tasks.length,done=data.tasks.filter(x=>x.done).length,pct=total?Math.round(done/total*100):0;
+$("taskStat").textContent=total;$("doneStat").textContent=done;$("lessonStat").textContent=data.lessons.length;$("goalStat").textContent=data.goals.filter(x=>!x.done).length;
+$("progressText").textContent=pct+"%";$("progressCircle").style.strokeDashoffset=263.9-(263.9*pct/100);$("progressBar").style.width=pct+"%";$("progressLabel").textContent=total?(pct===100?"Harika! Tüm görevler tamamlandı.":"İyi gidiyorsun, devam et!"):"Henüz görev eklemedin.";
+$("todayDate").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
+$("habitSummary").textContent=`${data.habits.filter(x=>x.done).length} / ${data.habits.length} alışkanlık tamamlandı.`;
+$("profileTasks").textContent=data.tasks.length;
+$("profileDone").textContent=done;
+$("profileLessons").textContent=data.lessons.length;
+$("profileHabits").textContent=data.habits.length;
+const reminderSorted=[...data.reminders].sort((a,b)=>new Date(a.when)-new Date(b.when));
+renderList("reminderList",reminderSorted,"reminders",x=>`<strong>${esc(x.text)}</strong><div class="reminder-time">${new Date(x.when).toLocaleString("tr-TR")} · ${x.sent?"Gönderildi":"Bekliyor"}</div>`);
+const taskPct=data.tasks.length?Math.round(done/data.tasks.length*100):0;
+$("taskChart").innerHTML=`<div class="chart-row"><span>Tamamlandı</span><div class="chart-track"><div class="chart-fill" style="width:${taskPct}%"></div></div><strong>${taskPct}%</strong></div><div class="chart-row"><span>Bekliyor</span><div class="chart-track"><div class="chart-fill" style="width:${100-taskPct}%"></div></div><strong>${100-taskPct}%</strong></div>`;
+$("taskChartSummary").textContent=`${done} / ${data.tasks.length} görev tamamlandı.`;
+const grades=data.lessons.filter(x=>x.score!==""&&x.score!==null&&Number.isFinite(Number(x.score)));
+$("gradeChart").innerHTML=grades.length?grades.map(x=>`<div class="chart-row"><span title="${esc(x.name)}">${esc(x.name.length>12?x.name.slice(0,11)+"…":x.name)}</span><div class="chart-track"><div class="chart-fill" style="width:${Math.max(0,Math.min(100,Number(x.score)))}%"></div></div><strong>${esc(x.score)}</strong></div>`).join(""):'<div class="empty">Grafik için derslerine mevcut not ekle.</div>';
+}
+document.addEventListener("change",e=>{if(e.target.matches("[data-check]")){const a=data[e.target.dataset.check],x=a.find(y=>y.id==e.target.dataset.id);if(x)x.done=e.target.checked;persist()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;const k=b.dataset.delete;data[k]=data[k].filter(x=>x.id!=b.dataset.id);persist()});
+render();
+})();
+</script>
+</body></html>
