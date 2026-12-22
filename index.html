@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
-<title>Günlük Rutin</title>
+<title>ELVORA — Learn · Grow · Achieve</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--surface:#121a2d;--surface2:#19243b;--text:#f4f7ff;--muted:#9ba9c4;--line:#293754;--accent:#9b8cff;--teal:#71d8c2;--danger:#ff8797}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#7467dc2e,transparent 34%),radial-gradient(ellipse at 100% 18%,#3cb9a91c,transparent 30%),var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -30,6 +31,27 @@ body.theme-purple{--bg:#130e20;--surface:#211833;--surface2:#2b2042;--accent:#c0
 
 
 .chart-row{display:grid;grid-template-columns:92px 1fr 42px;gap:9px;align-items:center;margin:12px 0;font-size:13px}.chart-track{height:12px;background:#0d1527;border-radius:20px;overflow:hidden}.chart-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#aa9cff,#71d8c2)}.settings-actions{display:flex;gap:9px;flex-wrap:wrap}.file-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid #394967;background:#202d46;color:#dce5f7;border-radius:11px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:650}.notice{padding:12px 14px;border:1px solid #344360;background:#111a2d;border-radius:13px;color:var(--muted);font-size:13px;margin:10px 0}.reminder-time{color:var(--muted);font-size:12px}
+
+/* ELVORA Fusion visual refresh — original section IDs and app logic preserved */
+:root{--bg:#080b19;--surface:#11182d;--surface2:#192442;--text:#f5f6ff;--muted:#a4afd0;--line:#2b3760;--accent:#b66cff;--teal:#52e4dc;--danger:#ff829f;--glow:0 0 28px #9b5cff22}
+body{background:radial-gradient(ellipse at 12% 0%,#8c4dff30,transparent 34%),radial-gradient(ellipse at 90% 12%,#00d9df20,transparent 30%),radial-gradient(ellipse at 50% 100%,#ec4ca515,transparent 38%),var(--bg)}
+header{max-width:1200px;padding:30px 22px 20px;position:relative}
+.brand{gap:15px}.logo{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,#b65cff,#5ce5e1 58%,#ff70c8);color:#080b19;font-size:29px;box-shadow:0 0 28px #a45cff55,inset 0 1px 0 #ffffff88}
+h1{font-size:clamp(30px,5vw,40px);letter-spacing:2px;font-weight:900}.subtitle{letter-spacing:2.2px;font-size:11px;font-weight:800;color:#b7a0ff}
+main{max-width:1200px;padding:0 22px 55px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;position:sticky;top:0;padding:12px 0 18px;background:linear-gradient(var(--bg) 82%,transparent)}
+.tab{border:1px solid #35416a;background:linear-gradient(145deg,#151e38ee,#10172bee);color:#c2cbe8;border-radius:15px;padding:11px 12px;min-height:48px;font-size:13px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tab:hover{transform:translateY(-2px);border-color:#a66cff;box-shadow:0 8px 24px #9b5cff22}
+.tab.active{background:linear-gradient(115deg,#9d55e8,#586de0 55%,#25bfc4);color:#080b19;box-shadow:0 7px 25px #8457ef40;border-color:transparent}
+.panel{background:linear-gradient(145deg,#151d36f5,#0f172bf5);border:1px solid #34416a;border-radius:23px;box-shadow:var(--glow),0 18px 50px #0005}
+.stat,.card{background:linear-gradient(145deg,#202d50,#151f39);border:1px solid #34466f;border-radius:19px;box-shadow:inset 0 1px 0 #ffffff0a}
+button:not(.tab):not(.theme-toggle){transition:transform .16s,filter .16s,box-shadow .16s}
+button:not(.tab):not(.theme-toggle):hover{filter:brightness(1.12);transform:translateY(-1px)}
+input,textarea,select{background:#0b1225;border-color:#39486e}
+input:focus,textarea:focus,select:focus{border-color:#b66cff;box-shadow:0 0 0 3px #b66cff22}
+.theme-toggle{position:absolute;right:22px;top:32px;border:1px solid #47517a;background:#171e39;color:#e9eaff;border-radius:13px;padding:10px 13px;font-weight:700;cursor:pointer}
+@media(max-width:680px){header{padding:23px 15px 16px}.theme-toggle{right:15px;top:26px;padding:9px 10px}.theme-toggle span{display:none}main{padding-left:12px;padding-right:12px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tab{font-size:12px;padding:9px 8px;min-height:44px}.panel{border-radius:18px}}
+
 </style>
 </head>
 <body>
@@ -37,7 +59,7 @@ body.theme-purple{--bg:#130e20;--surface:#211833;--surface2:#2b2042;--accent:#c0
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <div class="logo">✓</div>
-    <h2>Günlük Rutin'e hoş geldin</h2>
+    <h2>ELVORA'ya hoş geldin</h2>
     <p>Kişisel çalışma alanını oluşturalım. Görünen adını yazman yeterli.</p>
     <form id="welcomeForm" style="display:block;margin:0">
       <input id="welcomeName" maxlength="40" placeholder="Adın veya takma adın" autocomplete="nickname" required>
@@ -47,7 +69,7 @@ body.theme-purple{--bg:#130e20;--surface:#211833;--surface2:#2b2042;--accent:#c0
   </div>
 </div>
 
-<header><div class="brand"><div class="logo">✓</div><div><h1>Günlük Rutin</h1><p class="subtitle">Planla · Takip et · Geliş</p></div></div></header>
+<header><div class="brand"><div class="logo">✦</div><div><h1>ELVORA</h1><p class="subtitle">LEARN · GROW · ACHIEVE</p></div></div><button class="theme-toggle" id="elvoraThemeToggle" type="button" aria-label="Açık ve koyu tema">◐ <span>Tema</span></button></header>
 <main>
 <nav class="tabs" aria-label="Bölümler">
 <button class="tab active" data-tab="home">⌂ Ana Sayfa</button>
@@ -157,7 +179,7 @@ body.theme-purple{--bg:#130e20;--surface:#211833;--surface2:#2b2042;--accent:#c0
 <div id="reminderList"></div>
 </section>
 
-<p class="hint" style="text-align:center;padding:5px">Günlük Rutin · Verilerin bu cihazdaki tarayıcıda saklanır.</p>
+<p class="hint" style="text-align:center;padding:5px">ELVORA · Verilerin bu cihazdaki tarayıcıda saklanır.</p>
 </main>
 <script>
 (()=> {
@@ -286,4 +308,22 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-delete]");
 render();
 })();
 </script>
+
+<script>
+(function(){
+ const btn=document.getElementById('elvoraThemeToggle'); if(!btn)return;
+ const lightCSS=`body.elvora-light{--bg:#f2f3ff;--surface:#fff;--surface2:#e9eaff;--text:#171a32;--muted:#606987;--line:#d7d9ef;background:radial-gradient(ellipse at 10% 0%,#c8a7ff55,transparent 35%),radial-gradient(ellipse at 90% 10%,#8de9e455,transparent 32%),#f2f3ff;color:var(--text)}
+ body.elvora-light .panel{background:linear-gradient(145deg,#ffffffed,#f5f4ffed);border-color:#d9d8f3}
+ body.elvora-light .stat,body.elvora-light .card{background:linear-gradient(145deg,#fff,#eceeff);border-color:#d9dcf3}
+ body.elvora-light .tab{background:#ffffffd9;color:#39405f;border-color:#d8d9ef}
+ body.elvora-light .tab.active{background:linear-gradient(115deg,#d7aaff,#a9b9ff,#91e8e2);color:#171a32}
+ body.elvora-light input,body.elvora-light textarea,body.elvora-light select{background:#fff;color:#171a32;border-color:#d1d5eb}
+ body.elvora-light .theme-toggle{background:#fff;color:#242846;border-color:#d1d5eb}`;
+ let st=document.getElementById('elvora-light-style');if(!st){st=document.createElement('style');st.id='elvora-light-style';st.textContent=lightCSS;document.head.appendChild(st)}
+ function apply(light){document.body.classList.toggle('elvora-light',light);btn.innerHTML=light?'☀ <span>Açık</span>':'◐ <span>Tema</span>';try{localStorage.setItem('elvora-theme',light?'light':'dark')}catch(e){}}
+ let saved='dark';try{saved=localStorage.getItem('elvora-theme')||'dark'}catch(e){}apply(saved==='light');
+ btn.addEventListener('click',()=>apply(!document.body.classList.contains('elvora-light')));
+})();
+</script>
+
 </body></html>
